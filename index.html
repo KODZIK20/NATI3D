@@ -93,7 +93,6 @@
     <!-- Sticky Navigation Header -->
     <header class="sticky top-0 z-40 glass-strong border-b border-white/10">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between gap-4">
-            <!-- Brand Logo -->
             <a href="#" class="flex items-center gap-3 group">
                 <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-brand-orange to-brand-cyan p-[1.5px] shadow-lg group-hover:scale-105 transition-transform">
                     <div class="w-full h-full rounded-[10.5px] bg-[#07090e] flex items-center justify-center">
@@ -106,14 +105,12 @@
                 </div>
             </a>
 
-            <!-- Desktop Navigation -->
             <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-slate-300">
                 <a href="#kategorie" class="hover:text-white transition-colors">Kategorie</a>
                 <a href="#sklep" class="hover:text-white transition-colors">Sklep</a>
                 <a href="#wycena" class="hover:text-white transition-colors">Wycena na wymiar</a>
             </nav>
 
-            <!-- Actions: Cart & Mobile Menu -->
             <div class="flex items-center gap-2.5">
                 <button id="cartToggleBtn" type="button" class="relative px-4 py-2.5 rounded-xl glass hover:bg-white/10 text-white text-sm font-semibold flex items-center gap-2 transition-all border border-white/10" aria-label="Otwórz koszyk">
                     <i data-lucide="shopping-bag" class="w-4 h-4 text-brand-orange"></i>
@@ -126,7 +123,6 @@
             </div>
         </div>
 
-        <!-- Mobile Dropdown Menu -->
         <div id="mobileMenu" class="hidden md:hidden border-t border-white/10 bg-[#0b0f1a]/95 backdrop-blur-xl px-4 py-4 space-y-2">
             <a href="#kategorie" class="mobile-link block px-4 py-2.5 rounded-xl text-sm font-medium text-slate-200 hover:bg-white/10 transition-colors">Kategorie</a>
             <a href="#sklep" class="mobile-link block px-4 py-2.5 rounded-xl text-sm font-medium text-slate-200 hover:bg-white/10 transition-colors">Sklep</a>
@@ -234,7 +230,7 @@
             </div>
 
             <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-                <!-- Category: Gadżety 3D -->
+                <!-- Category: Gadżety 3D (wklej swój link imgBB w src jeśli masz obrazek) -->
                 <button type="button" onclick="selectCategoryAndScroll('gadżety')" aria-label="Przejdź do kategorii Gadżety 3D" class="group relative block w-full h-52 sm:h-60 rounded-3xl overflow-hidden border-2 border-amber-400/60 hover:border-amber-300 focus-visible:ring-amber-300/50 focus-visible:outline-none focus-visible:ring-4 transition-all shadow-xl hover:-translate-y-1 text-left bg-gradient-to-br from-amber-950 via-slate-900 to-orange-950 p-7">
                     <div class="absolute inset-0 bg-[radial-gradient(circle_at_80%_20%,rgba(251,191,36,0.22),transparent_60%)]"></div>
                     <div class="relative h-full flex flex-col justify-between">
@@ -246,9 +242,9 @@
                     </div>
                 </button>
 
-                <!-- Category: Mystery Box (Twoja nowa grafika z ImgBB!) -->
-                <button type="button" onclick="selectCategoryAndScroll('mysterybox')" aria-label="Przejdź do kategorii Mystery Box" class="group relative block w-full h-52 sm:h-60 rounded-3xl overflow-hidden border-2 border-cyan-400/60 hover:border-cyan-300 focus-visible:ring-cyan-300/50 focus-visible:outline-none focus-visible:ring-4 transition-all shadow-xl hover:-translate-y-1 text-left bg-slate-900">
-                    <img src="https://i.ibb.co/4gKP2stp/mysterybox.jpg" alt="Mystery Box - Tajemnicze przedmioty" class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500">
+                <!-- Category: Mystery Box (cały baner bez przycinania) -->
+                <button type="button" onclick="selectCategoryAndScroll('mysterybox')" aria-label="Przejdź do kategorii Mystery Box" class="group relative block w-full h-52 sm:h-60 rounded-3xl overflow-hidden border-2 border-cyan-400/60 hover:border-cyan-300 focus-visible:ring-cyan-300/50 focus-visible:outline-none focus-visible:ring-4 transition-all shadow-xl hover:-translate-y-1 text-left bg-[#061326] p-2">
+                    <img src="https://i.ibb.co/4gKP2stp/mysterybox.jpg" alt="Mystery Box - Tajemnicze przedmioty" class="w-full h-full object-contain rounded-2xl group-hover:scale-[1.03] transition-transform duration-300">
                 </button>
 
                 <!-- Category: Pixelowe Itemki -->
@@ -284,7 +280,6 @@
                     <p class="text-xs font-bold uppercase tracking-[0.2em] text-brand-cyan mb-2">Nasza oferta</p>
                     <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-white">Sklep</h2>
                 </div>
-                <!-- Category Filter Pills -->
                 <div class="flex flex-wrap gap-2" id="filterButtons">
                     <button type="button" data-category="wszystkie" class="filter-btn px-4 py-2 rounded-xl text-sm font-semibold bg-brand-orange text-white transition-all">Wszystkie</button>
                     <button type="button" data-category="mysterybox" class="filter-btn px-4 py-2 rounded-xl text-sm font-semibold glass text-slate-300 hover:text-white border border-white/10 transition-all">Mystery Box</button>
@@ -294,7 +289,6 @@
                 </div>
             </div>
 
-            <!-- Products Grid -->
             <div id="productsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
         </section>
 
@@ -339,7 +333,6 @@
         </section>
     </main>
 
-    <!-- Footer -->
     <footer class="border-t border-white/10 py-8 text-center text-xs text-slate-400">
         <p>&copy; 2026 LAYER &amp; LASER — Druk 3D &amp; Mystery Box. Wszystkie prawa zastrzeżone.</p>
     </footer>
@@ -372,60 +365,12 @@
 
     <script>
         const products = [
-            {
-                id: 1,
-                name: 'Mystery Box — Startowy',
-                category: 'mysterybox',
-                price: 39,
-                badge: 'Rzadki',
-                desc: 'W środku 2 losowe gadżety 3D oraz bonusowa naklejka.',
-                color: 'from-cyan-500/20 to-blue-600/20 border-cyan-400/30',
-            },
-            {
-                id: 2,
-                name: 'Mystery Box — Epicki',
-                category: 'mysterybox',
-                price: 79,
-                badge: 'Hit sprzedaży',
-                desc: 'Zawiera pixelowy itemek, brelok 3D i losową figurkę kolekcjonerską.',
-                color: 'from-violet-500/20 to-cyan-500/20 border-violet-400/30',
-            },
-            {
-                id: 3,
-                name: 'Mystery Box — Legendarny',
-                category: 'mysterybox',
-                price: 129,
-                badge: 'Legendarny',
-                desc: 'Największa skrzynia! Duży model 3D, zestaw gadżetów i unikatowy bonus.',
-                color: 'from-amber-500/20 to-orange-600/20 border-amber-400/30',
-            },
-            {
-                id: 4,
-                name: 'Fidget Kostka Infinity 3D',
-                category: 'gadżety',
-                price: 29,
-                badge: 'Bestseller',
-                desc: 'Antystresowa kostka drukowana w wysokiej rozdzielczości 0.12mm.',
-                color: 'from-orange-500/20 to-amber-500/20 border-orange-400/30',
-            },
-            {
-                id: 5,
-                name: 'Pixelowy Miecz Diamentowy',
-                category: 'pixel',
-                price: 49,
-                badge: 'Gaming',
-                desc: 'Kultowy model w stylu voxel na biurko lub półkę gracza.',
-                color: 'from-cyan-500/20 to-teal-500/20 border-cyan-400/30',
-            },
-            {
-                id: 6,
-                name: 'Brelok 3D z Twoim Nickiem',
-                category: 'breloki',
-                price: 19,
-                badge: 'Personalizacja',
-                desc: 'Dwukolorowy brelok z dowolnym napisem lub tagiem klanu.',
-                color: 'from-emerald-500/20 to-teal-500/20 border-emerald-400/30',
-            },
+            { id: 1, name: 'Mystery Box — Startowy', category: 'mysterybox', price: 39, badge: 'Rzadki', desc: 'W środku 2 losowe gadżety 3D oraz bonusowa naklejka.', color: 'from-cyan-500/20 to-blue-600/20 border-cyan-400/30' },
+            { id: 2, name: 'Mystery Box — Epicki', category: 'mysterybox', price: 79, badge: 'Hit sprzedaży', desc: 'Zawiera pixelowy itemek, brelok 3D i losową figurkę kolekcjonerską.', color: 'from-violet-500/20 to-cyan-500/20 border-violet-400/30' },
+            { id: 3, name: 'Mystery Box — Legendarny', category: 'mysterybox', price: 129, badge: 'Legendarny', desc: 'Największa skrzynia! Duży model 3D, zestaw gadżetów i unikatowy bonus.', color: 'from-amber-500/20 to-orange-600/20 border-amber-400/30' },
+            { id: 4, name: 'Fidget Kostka Infinity 3D', category: 'gadżety', price: 29, badge: 'Bestseller', desc: 'Antystresowa kostka drukowana w wysokiej rozdzielczości 0.12mm.', color: 'from-orange-500/20 to-amber-500/20 border-orange-400/30' },
+            { id: 5, name: 'Pixelowy Miecz Diamentowy', category: 'pixel', price: 49, badge: 'Gaming', desc: 'Kultowy model w stylu voxel na biurko lub półkę gracza.', color: 'from-cyan-500/20 to-teal-500/20 border-cyan-400/30' },
+            { id: 6, name: 'Brelok 3D z Twoim Nickiem', category: 'breloki', price: 19, badge: 'Personalizacja', desc: 'Dwukolorowy brelok z dowolnym napisem lub tagiem klanu.', color: 'from-emerald-500/20 to-teal-500/20 border-emerald-400/30' },
         ];
 
         let cart = [];
@@ -433,9 +378,7 @@
 
         function renderProducts() {
             const grid = document.getElementById('productsGrid');
-            const filtered = activeCategory === 'wszystkie'
-                ? products
-                : products.filter(p => p.category === activeCategory);
+            const filtered = activeCategory === 'wszystkie' ? products : products.filter(p => p.category === activeCategory);
 
             grid.innerHTML = filtered.map(p => `
                 <article class="rounded-3xl p-5 glass border border-white/10 hover:border-white/25 transition-all flex flex-col justify-between group">
@@ -478,11 +421,8 @@
         function addToCart(id) {
             const product = products.find(p => p.id === id);
             const existing = cart.find(item => item.id === id);
-            if (existing) {
-                existing.qty += 1;
-            } else {
-                cart.push({ ...product, qty: 1 });
-            }
+            if (existing) existing.qty += 1;
+            else cart.push({ ...product, qty: 1 });
             updateCartUI();
         }
 
@@ -522,7 +462,6 @@
             lucide.createIcons();
         }
 
-        // Event Listeners
         document.querySelectorAll('.filter-btn').forEach(btn => {
             btn.addEventListener('click', () => setFilter(btn.dataset.category));
         });
