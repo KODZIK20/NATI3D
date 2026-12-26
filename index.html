@@ -3,10 +3,11 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="LAYER & LASER — Sklep z drukiem 3D FDM, gadżetami kolekcjonerskimi i Mystery Boxami.">
     <title>LAYER &amp; LASER — Sklep Druk 3D i Mystery Box</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <script src="https://cdn.tailwindcss.com"></script>
     <script src="https://unpkg.com/lucide@latest"></script>
     <script>
@@ -22,12 +23,14 @@
                             orange: '#ff6b35',
                             cyan: '#00d4ff',
                             violet: '#a855f7',
+                            emerald: '#10b981',
                         },
                     },
                     animation: {
                         'aurora-1': 'aurora1 14s ease-in-out infinite alternate',
                         'aurora-2': 'aurora2 18s ease-in-out infinite alternate',
                         'aurora-3': 'aurora3 16s ease-in-out infinite alternate',
+                        'float-slow': 'floatSlow 5s ease-in-out infinite',
                     },
                     keyframes: {
                         aurora1: {
@@ -42,35 +45,51 @@
                             '0%': { transform: 'translate(0, 0) scale(1)' },
                             '100%': { transform: 'translate(40px, -60px) scale(1.08)' },
                         },
+                        floatSlow: {
+                            '0%, 100%': { transform: 'translateY(0px)' },
+                            '50%': { transform: 'translateY(-8px)' },
+                        },
                     },
                 },
             },
         };
     </script>
     <style>
-        body {
-            background-color: #07090e;
-            color: #f8fafc;
+        :root {
+            --bg-main: #07090e;
+            --surface-glass: rgba(15, 23, 42, 0.64);
+            --border-subtle: rgba(255, 255, 255, 0.11);
         }
+
+        body {
+            background-color: var(--bg-main);
+            color: #f8fafc;
+            overflow-x: hidden;
+        }
+
         .bg-noise {
             background-image: radial-gradient(rgba(255, 255, 255, 0.08) 1px, transparent 0);
             background-size: 24px 24px;
         }
+
         .pop-text-3d {
             paint-order: stroke fill;
             -webkit-text-stroke: 2px #0b0e17;
             text-shadow: 0 5px 0 #0b0e17, 0 12px 22px rgba(0, 0, 0, 0.55);
         }
+
         .glass {
-            background: rgba(15, 23, 42, 0.62);
+            background: var(--surface-glass);
             backdrop-filter: blur(14px);
             -webkit-backdrop-filter: blur(14px);
         }
+
         .glass-strong {
-            background: rgba(11, 16, 29, 0.82);
+            background: rgba(11, 16, 29, 0.86);
             backdrop-filter: blur(20px);
             -webkit-backdrop-filter: blur(20px);
         }
+
         .bg-tech-grid {
             background-image:
                 linear-gradient(to right, rgba(255, 255, 255, 0.04) 1px, transparent 1px),
@@ -78,9 +97,46 @@
             background-size: 36px 36px;
             mask-image: radial-gradient(ellipse at center, black 35%, transparent 85%);
         }
+
+        .category-tile {
+            position: relative;
+            display: block;
+            width: 100%;
+            height: 14rem;
+            border-radius: 1.5rem;
+            overflow: hidden;
+            transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+        }
+
+        @media (min-width: 640px) {
+            .category-tile {
+                height: 15.5rem;
+            }
+        }
+
+        .category-tile:hover {
+            transform: translateY(-4px);
+        }
+
+        .custom-scroll::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        .custom-scroll::-webkit-scrollbar-track {
+            background: rgba(15, 23, 42, 0.5);
+        }
+
+        .custom-scroll::-webkit-scrollbar-thumb {
+            background: rgba(148, 163, 184, 0.35);
+            border-radius: 9999px;
+        }
+
+        .custom-scroll::-webkit-scrollbar-thumb:hover {
+            background: rgba(255, 107, 53, 0.65);
+        }
     </style>
 </head>
-<body class="relative min-h-screen antialiased selection:bg-brand-orange/30 selection:text-white">
+<body class="relative min-h-screen antialiased selection:bg-brand-orange/30 selection:text-white custom-scroll">
     <!-- Ambient Aurora Background & Tech Grid -->
     <div class="fixed inset-0 -z-10 overflow-hidden pointer-events-none">
         <div class="absolute inset-0 bg-tech-grid opacity-80"></div>
@@ -90,9 +146,25 @@
         <div class="absolute -bottom-32 left-1/3 w-[460px] h-[460px] rounded-full bg-brand-violet/15 blur-[130px] animate-aurora-3"></div>
     </div>
 
+    <!-- Top Announcement Bar -->
+    <div class="bg-gradient-to-r from-brand-orange/20 via-brand-cyan/15 to-brand-violet/20 border-b border-white/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-200">
+            <div class="flex items-center gap-2 font-medium">
+                <span class="inline-block w-2 h-2 rounded-full bg-emerald-400"></span>
+                <span>Nowa drop-seria <strong>MYSTERY BOX</strong> już dostępna — kod rabatowy: <span class="px-1.5 py-0.5 rounded bg-white/10 font-mono text-brand-cyan">LACHA10</span></span>
+            </div>
+            <div class="hidden sm:flex items-center gap-4 text-slate-300">
+                <span>Wysyłka w 48h</span>
+                <span>•</span>
+                <span>Darmowa dostawa od 150 zł</span>
+            </div>
+        </div>
+    </div>
+
     <!-- Sticky Navigation Header -->
     <header class="sticky top-0 z-40 glass-strong border-b border-white/10">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between gap-4">
+            <!-- Brand Logo -->
             <a href="#" class="flex items-center gap-3 group">
                 <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-brand-orange to-brand-cyan p-[1.5px] shadow-lg group-hover:scale-105 transition-transform">
                     <div class="w-full h-full rounded-[10.5px] bg-[#07090e] flex items-center justify-center">
@@ -100,33 +172,55 @@
                     </div>
                 </div>
                 <div class="flex flex-col leading-none">
-                    <span class="font-display font-extrabold text-lg tracking-tight text-white">LAYER <span class="text-brand-orange">&amp;</span> <span class="text-brand-cyan">LASER</span></span>
+                    <span class="font-display font-extrabold text-lg tracking-tight text-white">
+                        LAYER <span class="text-brand-orange">&amp;</span> <span class="text-brand-cyan">LASER</span>
+                    </span>
                     <span class="text-[10px] font-medium uppercase tracking-[0.2em] text-slate-400">Druk 3D &amp; Mystery Box</span>
                 </div>
             </a>
 
+            <!-- Desktop Navigation -->
             <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-slate-300">
                 <a href="#kategorie" class="hover:text-white transition-colors">Kategorie</a>
                 <a href="#sklep" class="hover:text-white transition-colors">Sklep</a>
+                <a href="#szanse" class="hover:text-white transition-colors">Szanse dropu</a>
                 <a href="#wycena" class="hover:text-white transition-colors">Wycena na wymiar</a>
+                <a href="#faq" class="hover:text-white transition-colors">FAQ</a>
             </nav>
 
+            <!-- Actions: Cart & Mobile Menu -->
             <div class="flex items-center gap-2.5">
-                <button id="cartToggleBtn" type="button" class="relative px-4 py-2.5 rounded-xl glass hover:bg-white/10 text-white text-sm font-semibold flex items-center gap-2 transition-all border border-white/10" aria-label="Otwórz koszyk">
+                <button
+                    id="cartToggleBtn"
+                    type="button"
+                    class="relative px-4 py-2.5 rounded-xl glass hover:bg-white/10 text-white text-sm font-semibold flex items-center gap-2 transition-all border border-white/10"
+                    aria-label="Otwórz koszyk"
+                >
                     <i data-lucide="shopping-bag" class="w-4 h-4 text-brand-orange"></i>
                     <span class="hidden sm:inline">Koszyk</span>
-                    <span id="cartCountBadge" class="inline-flex items-center justify-center min-w-[20px] h-5 px-1.5 rounded-full bg-brand-orange text-white text-[11px] font-bold transition-transform">0</span>
+                    <span
+                        id="cartCountBadge"
+                        class="inline-flex items-center justify-center min-w-[20px] h-5 px-1.5 rounded-full bg-brand-orange text-white text-[11px] font-bold transition-transform"
+                    >0</span>
                 </button>
-                <button id="mobileMenuBtn" type="button" class="md:hidden p-2.5 rounded-xl glass hover:bg-white/10 text-slate-200 transition-colors" aria-label="Menu">
+                <button
+                    id="mobileMenuBtn"
+                    type="button"
+                    class="md:hidden p-2.5 rounded-xl glass hover:bg-white/10 text-slate-200 transition-colors"
+                    aria-label="Menu"
+                >
                     <i data-lucide="menu" class="w-5 h-5"></i>
                 </button>
             </div>
         </div>
 
+        <!-- Mobile Dropdown Menu -->
         <div id="mobileMenu" class="hidden md:hidden border-t border-white/10 bg-[#0b0f1a]/95 backdrop-blur-xl px-4 py-4 space-y-2">
             <a href="#kategorie" class="mobile-link block px-4 py-2.5 rounded-xl text-sm font-medium text-slate-200 hover:bg-white/10 transition-colors">Kategorie</a>
             <a href="#sklep" class="mobile-link block px-4 py-2.5 rounded-xl text-sm font-medium text-slate-200 hover:bg-white/10 transition-colors">Sklep</a>
+            <a href="#szanse" class="mobile-link block px-4 py-2.5 rounded-xl text-sm font-medium text-slate-200 hover:bg-white/10 transition-colors">Szanse dropu</a>
             <a href="#wycena" class="mobile-link block px-4 py-2.5 rounded-xl text-sm font-medium text-slate-200 hover:bg-white/10 transition-colors">Wycena na wymiar</a>
+            <a href="#faq" class="mobile-link block px-4 py-2.5 rounded-xl text-sm font-medium text-slate-200 hover:bg-white/10 transition-colors">FAQ</a>
         </div>
     </header>
 
@@ -139,22 +233,36 @@
                         <span class="w-2 h-2 rounded-full bg-brand-orange animate-pulse"></span>
                         Druk 3D FDM &amp; Mystery Boxy
                     </div>
+
                     <h1 class="font-display font-extrabold text-4xl sm:text-5xl lg:text-6xl leading-[1.08] tracking-tight text-white">
-                        Twoje pomysły, <span class="text-transparent bg-clip-text bg-gradient-to-r from-brand-orange via-amber-400 to-brand-cyan">warstwa po warstwie</span> i nutka tajemnicy.
+                        Twoje pomysły,
+                        <span class="text-transparent bg-clip-text bg-gradient-to-r from-brand-orange via-amber-400 to-brand-cyan">warstwa po warstwie</span>
+                        i nutka tajemnicy.
                     </h1>
+
                     <p class="text-base sm:text-lg text-slate-300 max-w-2xl mx-auto lg:mx-0 leading-relaxed">
-                        Tworzymy autorskie gadżety 3D, pixelowe itemki, breloki oraz pełne niespodzianek Mystery Boxy z rzadkimi, epickimi i legendarnymi przedmiotami.
+                        Tworzymy autorskie gadżety 3D, pixelowe itemki, breloki oraz pełne niespodzianek
+                        <strong>Mystery Boxy</strong> z rzadkimi, epickimi i legendarnymi przedmiotami prosto z naszej pracowni.
                     </p>
+
                     <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 pt-2">
-                        <a href="#sklep" class="w-full sm:w-auto px-7 py-3.5 rounded-2xl bg-gradient-to-r from-brand-orange to-amber-500 hover:brightness-110 text-white font-bold shadow-lg shadow-brand-orange/25 transition-all flex items-center justify-center gap-2">
+                        <a
+                            href="#sklep"
+                            class="w-full sm:w-auto px-7 py-3.5 rounded-2xl bg-gradient-to-r from-brand-orange to-amber-500 hover:brightness-110 text-white font-bold shadow-lg shadow-brand-orange/25 transition-all flex items-center justify-center gap-2"
+                        >
                             <i data-lucide="shopping-bag" class="w-4 h-4"></i>
                             Przeglądaj sklep
                         </a>
-                        <a href="#wycena" class="w-full sm:w-auto px-7 py-3.5 rounded-2xl glass hover:bg-white/10 border border-white/15 text-white font-semibold transition-all flex items-center justify-center gap-2">
-                            <i data-lucide="sparkles" class="w-4 h-4 text-brand-cyan"></i>
-                            Zamów na wymiar
-                        </a>
+                        <button
+                            type="button"
+                            onclick="selectCategoryAndScroll('mysterybox')"
+                            class="w-full sm:w-auto px-7 py-3.5 rounded-2xl glass hover:bg-white/10 border border-cyan-400/35 text-white font-semibold transition-all flex items-center justify-center gap-2"
+                        >
+                            <i data-lucide="package" class="w-4 h-4 text-brand-cyan"></i>
+                            Zobacz Mystery Boxy
+                        </button>
                     </div>
+
                     <div class="grid grid-cols-3 gap-4 pt-6 border-t border-white/10 max-w-lg mx-auto lg:mx-0">
                         <div>
                             <div class="font-display font-extrabold text-2xl text-white">48h</div>
@@ -173,7 +281,7 @@
 
                 <!-- Hero Visual Showcase Card -->
                 <div class="lg:col-span-5">
-                    <div class="relative rounded-3xl p-6 glass-strong border border-white/15 shadow-2xl overflow-hidden">
+                    <div class="relative rounded-3xl p-6 glass-strong border border-white/15 shadow-2xl overflow-hidden animate-float-slow">
                         <div class="absolute -top-20 -right-20 w-56 h-56 rounded-full bg-brand-orange/20 blur-3xl"></div>
                         <div class="absolute -bottom-20 -left-20 w-56 h-56 rounded-full bg-brand-cyan/20 blur-3xl"></div>
                         <div class="relative space-y-5">
@@ -181,32 +289,19 @@
                                 <span class="px-3 py-1 rounded-full bg-white/10 text-xs font-semibold text-white">Bestseller tygodnia</span>
                                 <span class="text-xs font-bold text-brand-cyan">Druk 3D + Mystery</span>
                             </div>
-                            <div class="aspect-square rounded-2xl bg-gradient-to-br from-[#0f172a] via-[#111827] to-[#090d16] border border-white/10 flex items-center justify-center p-8">
-                                <svg viewBox="0 0 220 220" class="w-full h-full drop-shadow-[0_18px_35px_rgba(255,107,53,0.28)]" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                    <circle cx="110" cy="110" r="88" stroke="url(#heroRing)" stroke-width="2.5" stroke-dasharray="10 8" opacity="0.7"/>
-                                    <path d="M110 42L168 75V145L110 178L52 145V75L110 42Z" fill="url(#heroCubeTop)" fill-opacity="0.18" stroke="url(#heroRing)" stroke-width="3"/>
-                                    <path d="M110 42V110M110 110L168 75M110 110L52 75" stroke="#00d4ff" stroke-width="2.5" stroke-linecap="round"/>
-                                    <path d="M110 110V178" stroke="#ff6b35" stroke-width="3" stroke-linecap="round"/>
-                                    <rect x="88" y="24" width="44" height="18" rx="6" fill="#ff6b35"/>
-                                    <path d="M100 42H120L110 58L100 42Z" fill="#fbbf24"/>
-                                    <circle cx="110" cy="110" r="9" fill="#00d4ff"/>
-                                    <circle cx="110" cy="110" r="4" fill="#ffffff"/>
-                                    <defs>
-                                        <linearGradient id="heroRing" x1="22" y1="22" x2="198" y2="198" gradientUnits="userSpaceOnUse">
-                                            <stop stop-color="#ff6b35"/>
-                                            <stop offset="1" stop-color="#00d4ff"/>
-                                        </linearGradient>
-                                        <linearGradient id="heroCubeTop" x1="52" y1="42" x2="168" y2="178" gradientUnits="userSpaceOnUse">
-                                            <stop stop-color="#ff6b35"/>
-                                            <stop offset="1" stop-color="#00d4ff"/>
-                                        </linearGradient>
-                                    </defs>
-                                </svg>
+
+                            <div class="rounded-2xl bg-[#061326] border border-cyan-400/30 p-3 flex items-center justify-center overflow-hidden">
+                                <img
+                                    src="https://i.ibb.co/4gKP2stp/mysterybox.jpg"
+                                    alt="Mystery Box — Tajemnicze przedmioty"
+                                    class="w-full h-52 object-contain rounded-xl"
+                                >
                             </div>
+
                             <div class="flex items-center justify-between pt-1">
                                 <div>
-                                    <h3 class="font-display font-bold text-lg text-white">Zestaw Startowy Collector</h3>
-                                    <p class="text-xs text-slate-400">Brelok 3D + Losowy Mystery Box</p>
+                                    <h3 class="font-display font-bold text-lg text-white">Mystery Box — Epicki</h3>
+                                    <p class="text-xs text-slate-400">Pixelowy itemek + Brelok 3D + Figurka</p>
                                 </div>
                                 <div class="text-right">
                                     <div class="font-display font-extrabold text-xl text-white">79 zł</div>
@@ -230,43 +325,82 @@
             </div>
 
             <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-                <!-- Category: Gadżety 3D (wklej swój link imgBB w src jeśli masz obrazek) -->
-                <button type="button" onclick="selectCategoryAndScroll('gadżety')" aria-label="Przejdź do kategorii Gadżety 3D" class="group relative block w-full h-52 sm:h-60 rounded-3xl overflow-hidden border-2 border-amber-400/60 hover:border-amber-300 focus-visible:ring-amber-300/50 focus-visible:outline-none focus-visible:ring-4 transition-all shadow-xl hover:-translate-y-1 text-left bg-gradient-to-br from-amber-950 via-slate-900 to-orange-950 p-7">
-                    <div class="absolute inset-0 bg-[radial-gradient(circle_at_80%_20%,rgba(251,191,36,0.22),transparent_60%)]"></div>
+                <!-- Category 1: Gadżety 3D -->
+                <button
+                    type="button"
+                    onclick="selectCategoryAndScroll('gadżety')"
+                    aria-label="Przejdź do kategorii Gadżety 3D"
+                    class="category-tile border-2 border-amber-400/60 hover:border-amber-300 focus-visible:ring-amber-300/50 focus-visible:outline-none focus-visible:ring-4 shadow-xl text-left bg-gradient-to-br from-amber-950 via-slate-900 to-orange-950 p-7"
+                >
+                    <div class="absolute inset-0 bg-[radial-gradient(circle_at_85%_20%,rgba(251,191,36,0.28),transparent_58%)]"></div>
                     <div class="relative h-full flex flex-col justify-between">
-                        <span class="inline-flex w-fit items-center gap-1.5 px-3 py-1 rounded-full bg-amber-400/15 border border-amber-400/30 text-amber-300 text-[11px] font-bold uppercase tracking-wider">Druk 3D</span>
+                        <div class="flex items-center justify-between">
+                            <span class="inline-flex w-fit items-center gap-1.5 px-3 py-1 rounded-full bg-amber-400/15 border border-amber-400/30 text-amber-300 text-[11px] font-bold uppercase tracking-wider">
+                                Druk 3D
+                            </span>
+                            <i data-lucide="box" class="w-7 h-7 text-amber-300/80"></i>
+                        </div>
                         <div>
-                            <h3 class="font-display font-black text-3xl sm:text-4xl text-white pop-text-3d group-hover:scale-[1.02] transition-transform origin-left">GADŻETY 3D</h3>
-                            <p class="text-sm text-amber-100/80 font-medium mt-1">Fidgety • Figurki • Podstawki</p>
+                            <h3 class="font-display font-black text-3xl sm:text-4xl text-white pop-text-3d">GADŻETY 3D</h3>
+                            <p class="text-sm text-amber-100/85 font-medium mt-1">Fidgety • Figurki • Podstawki</p>
                         </div>
                     </div>
                 </button>
 
-                <!-- Category: Mystery Box (cały baner bez przycinania) -->
-                <button type="button" onclick="selectCategoryAndScroll('mysterybox')" aria-label="Przejdź do kategorii Mystery Box" class="group relative block w-full h-52 sm:h-60 rounded-3xl overflow-hidden border-2 border-cyan-400/60 hover:border-cyan-300 focus-visible:ring-cyan-300/50 focus-visible:outline-none focus-visible:ring-4 transition-all shadow-xl hover:-translate-y-1 text-left bg-[#061326] p-2">
-                    <img src="https://i.ibb.co/4gKP2stp/mysterybox.jpg" alt="Mystery Box - Tajemnicze przedmioty" class="w-full h-full object-contain rounded-2xl group-hover:scale-[1.03] transition-transform duration-300">
+                <!-- Category 2: Mystery Box (pełny kadr bez przycinania napisów) -->
+                <button
+                    type="button"
+                    onclick="selectCategoryAndScroll('mysterybox')"
+                    aria-label="Przejdź do kategorii Mystery Box"
+                    class="category-tile border-2 border-cyan-400/70 hover:border-cyan-300 focus-visible:ring-cyan-300/50 focus-visible:outline-none focus-visible:ring-4 shadow-xl text-left bg-[#061326] p-2.5 flex items-center justify-center"
+                >
+                    <img
+                        src="https://i.ibb.co/4gKP2stp/mysterybox.jpg"
+                        alt="Mystery Box — Tajemnicze przedmioty, Rzadkie, Epickie, Legendarne"
+                        class="w-full h-full object-contain rounded-xl group-hover:scale-[1.02] transition-transform duration-300"
+                    >
                 </button>
 
-                <!-- Category: Pixelowe Itemki -->
-                <button type="button" onclick="selectCategoryAndScroll('pixel')" aria-label="Przejdź do kategorii Pixelowe Itemki" class="group relative block w-full h-52 sm:h-60 rounded-3xl overflow-hidden border-2 border-violet-400/60 hover:border-violet-300 focus-visible:ring-violet-300/50 focus-visible:outline-none focus-visible:ring-4 transition-all shadow-xl hover:-translate-y-1 text-left bg-gradient-to-br from-violet-950 via-slate-900 to-fuchsia-950 p-7">
-                    <div class="absolute inset-0 bg-[radial-gradient(circle_at_80%_20%,rgba(168,85,247,0.25),transparent_60%)]"></div>
+                <!-- Category 3: Pixelowe Itemki -->
+                <button
+                    type="button"
+                    onclick="selectCategoryAndScroll('pixel')"
+                    aria-label="Przejdź do kategorii Pixelowe Itemki"
+                    class="category-tile border-2 border-violet-400/60 hover:border-violet-300 focus-visible:ring-violet-300/50 focus-visible:outline-none focus-visible:ring-4 shadow-xl text-left bg-gradient-to-br from-violet-950 via-slate-900 to-fuchsia-950 p-7"
+                >
+                    <div class="absolute inset-0 bg-[radial-gradient(circle_at_85%_20%,rgba(168,85,247,0.3),transparent_58%)]"></div>
                     <div class="relative h-full flex flex-col justify-between">
-                        <span class="inline-flex w-fit items-center gap-1.5 px-3 py-1 rounded-full bg-violet-400/15 border border-violet-400/30 text-violet-300 text-[11px] font-bold uppercase tracking-wider">Gaming</span>
+                        <div class="flex items-center justify-between">
+                            <span class="inline-flex w-fit items-center gap-1.5 px-3 py-1 rounded-full bg-violet-400/15 border border-violet-400/30 text-violet-300 text-[11px] font-bold uppercase tracking-wider">
+                                Gaming
+                            </span>
+                            <i data-lucide="swords" class="w-7 h-7 text-violet-300/80"></i>
+                        </div>
                         <div>
-                            <h3 class="font-display font-black text-3xl sm:text-4xl text-white pop-text-3d group-hover:scale-[1.02] transition-transform origin-left">PIXELOWE ITEMKI</h3>
-                            <p class="text-sm text-violet-100/80 font-medium mt-1">Miecze • Kilofy • Kolekcjonerskie</p>
+                            <h3 class="font-display font-black text-3xl sm:text-4xl text-white pop-text-3d">PIXELOWE ITEMKI</h3>
+                            <p class="text-sm text-violet-100/85 font-medium mt-1">Miecze • Kilofy • Kolekcjonerskie</p>
                         </div>
                     </div>
                 </button>
 
-                <!-- Category: Breloki -->
-                <button type="button" onclick="selectCategoryAndScroll('breloki')" aria-label="Przejdź do kategorii Breloki" class="group relative block w-full h-52 sm:h-60 rounded-3xl overflow-hidden border-2 border-emerald-400/60 hover:border-emerald-300 focus-visible:ring-emerald-300/50 focus-visible:outline-none focus-visible:ring-4 transition-all shadow-xl hover:-translate-y-1 text-left bg-gradient-to-br from-emerald-950 via-slate-900 to-teal-950 p-7">
-                    <div class="absolute inset-0 bg-[radial-gradient(circle_at_80%_20%,rgba(52,211,153,0.22),transparent_60%)]"></div>
+                <!-- Category 4: Breloki 3D -->
+                <button
+                    type="button"
+                    onclick="selectCategoryAndScroll('breloki')"
+                    aria-label="Przejdź do kategorii Breloki 3D"
+                    class="category-tile border-2 border-emerald-400/60 hover:border-emerald-300 focus-visible:ring-emerald-300/50 focus-visible:outline-none focus-visible:ring-4 shadow-xl text-left bg-gradient-to-br from-emerald-950 via-slate-900 to-teal-950 p-7"
+                >
+                    <div class="absolute inset-0 bg-[radial-gradient(circle_at_85%_20%,rgba(52,211,153,0.25),transparent_58%)]"></div>
                     <div class="relative h-full flex flex-col justify-between">
-                        <span class="inline-flex w-fit items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-400/15 border border-emerald-400/30 text-emerald-300 text-[11px] font-bold uppercase tracking-wider">Personalizacja</span>
+                        <div class="flex items-center justify-between">
+                            <span class="inline-flex w-fit items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-400/15 border border-emerald-400/30 text-emerald-300 text-[11px] font-bold uppercase tracking-wider">
+                                Personalizacja
+                            </span>
+                            <i data-lucide="key-round" class="w-7 h-7 text-emerald-300/80"></i>
+                        </div>
                         <div>
-                            <h3 class="font-display font-black text-3xl sm:text-4xl text-white pop-text-3d group-hover:scale-[1.02] transition-transform origin-left">BRELOKI 3D</h3>
-                            <p class="text-sm text-emerald-100/80 font-medium mt-1">Z nickiem • Logo klanu • Do kluczy</p>
+                            <h3 class="font-display font-black text-3xl sm:text-4xl text-white pop-text-3d">BRELOKI 3D</h3>
+                            <p class="text-sm text-emerald-100/85 font-medium mt-1">Z nickiem • Logo klanu • Do kluczy</p>
                         </div>
                     </div>
                 </button>
@@ -275,21 +409,96 @@
 
         <!-- Shop Section -->
         <section id="sklep" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
-            <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+            <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
                 <div>
                     <p class="text-xs font-bold uppercase tracking-[0.2em] text-brand-cyan mb-2">Nasza oferta</p>
                     <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-white">Sklep</h2>
                 </div>
-                <div class="flex flex-wrap gap-2" id="filterButtons">
-                    <button type="button" data-category="wszystkie" class="filter-btn px-4 py-2 rounded-xl text-sm font-semibold bg-brand-orange text-white transition-all">Wszystkie</button>
-                    <button type="button" data-category="mysterybox" class="filter-btn px-4 py-2 rounded-xl text-sm font-semibold glass text-slate-300 hover:text-white border border-white/10 transition-all">Mystery Box</button>
-                    <button type="button" data-category="gadżety" class="filter-btn px-4 py-2 rounded-xl text-sm font-semibold glass text-slate-300 hover:text-white border border-white/10 transition-all">Gadżety 3D</button>
-                    <button type="button" data-category="pixel" class="filter-btn px-4 py-2 rounded-xl text-sm font-semibold glass text-slate-300 hover:text-white border border-white/10 transition-all">Pixelowe Itemki</button>
-                    <button type="button" data-category="breloki" class="filter-btn px-4 py-2 rounded-xl text-sm font-semibold glass text-slate-300 hover:text-white border border-white/10 transition-all">Breloki</button>
+
+                <div class="flex flex-col sm:flex-row gap-3">
+                    <!-- Search Input -->
+                    <div class="relative">
+                        <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+                        <input
+                            id="searchInput"
+                            type="text"
+                            placeholder="Szukaj produktu..."
+                            class="w-full sm:w-56 pl-10 pr-4 py-2 rounded-xl glass border border-white/10 text-sm text-white placeholder-slate-400 focus:outline-none focus:border-brand-cyan transition-colors"
+                        >
+                    </div>
+
+                    <!-- Sort Select -->
+                    <select
+                        id="sortSelect"
+                        aria-label="Sortowanie produktów"
+                        class="px-3.5 py-2 rounded-xl glass border border-white/10 text-sm text-slate-200 focus:outline-none focus:border-brand-cyan transition-colors"
+                    >
+                        <option value="featured" class="bg-slate-900">Polecane</option>
+                        <option value="price-asc" class="bg-slate-900">Cena: od najniższej</option>
+                        <option value="price-desc" class="bg-slate-900">Cena: od najwyższej</option>
+                    </select>
                 </div>
             </div>
 
+            <!-- Category Filter Pills -->
+            <div class="flex flex-wrap gap-2 mb-8" id="filterButtons">
+                <button type="button" data-category="wszystkie" class="filter-btn px-4 py-2 rounded-xl text-sm font-semibold bg-brand-orange text-white transition-all">Wszystkie</button>
+                <button type="button" data-category="mysterybox" class="filter-btn px-4 py-2 rounded-xl text-sm font-semibold glass text-slate-300 hover:text-white border border-white/10 transition-all">Mystery Box</button>
+                <button type="button" data-category="gadżety" class="filter-btn px-4 py-2 rounded-xl text-sm font-semibold glass text-slate-300 hover:text-white border border-white/10 transition-all">Gadżety 3D</button>
+                <button type="button" data-category="pixel" class="filter-btn px-4 py-2 rounded-xl text-sm font-semibold glass text-slate-300 hover:text-white border border-white/10 transition-all">Pixelowe Itemki</button>
+                <button type="button" data-category="breloki" class="filter-btn px-4 py-2 rounded-xl text-sm font-semibold glass text-slate-300 hover:text-white border border-white/10 transition-all">Breloki</button>
+            </div>
+
+            <!-- Products Grid -->
             <div id="productsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+        </section>
+
+        <!-- Drop Chances Section -->
+        <section id="szanse" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
+            <div class="rounded-3xl p-6 sm:p-10 glass-strong border border-white/15">
+                <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+                    <div>
+                        <p class="text-xs font-bold uppercase tracking-[0.2em] text-brand-cyan mb-2">Przejrzyste zasady</p>
+                        <h2 class="font-display font-extrabold text-3xl text-white">Szanse dropu w Mystery Boxach</h2>
+                    </div>
+                    <p class="text-sm text-slate-400">Każda skrzynia ma gwarantowaną zawartość fizyczną 3D.</p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <div class="rounded-2xl p-5 bg-white/5 border border-cyan-400/30">
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="text-sm font-bold text-cyan-300">Rzadkie</span>
+                            <span class="font-display font-extrabold text-2xl text-white">55%</span>
+                        </div>
+                        <div class="h-2 rounded-full bg-slate-800 overflow-hidden mb-3">
+                            <div class="h-full w-[55%] bg-cyan-400"></div>
+                        </div>
+                        <p class="text-xs text-slate-300">Mini fidgety, breloki 3D, podstawki na kubek oraz naklejki kolekcjonerskie.</p>
+                    </div>
+
+                    <div class="rounded-2xl p-5 bg-white/5 border border-violet-400/30">
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="text-sm font-bold text-violet-300">Epickie</span>
+                            <span class="font-display font-extrabold text-2xl text-white">32%</span>
+                        </div>
+                        <div class="h-2 rounded-full bg-slate-800 overflow-hidden mb-3">
+                            <div class="h-full w-[32%] bg-violet-400"></div>
+                        </div>
+                        <p class="text-xs text-slate-300">Pixelowe itemki, wielokolorowe figurki i dedykowane breloki klanowe.</p>
+                    </div>
+
+                    <div class="rounded-2xl p-5 bg-white/5 border border-amber-400/30">
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="text-sm font-bold text-amber-300">Legendarne</span>
+                            <span class="font-display font-extrabold text-2xl text-white">13%</span>
+                        </div>
+                        <div class="h-2 rounded-full bg-slate-800 overflow-hidden mb-3">
+                            <div class="h-full w-[13%] bg-amber-400"></div>
+                        </div>
+                        <p class="text-xs text-slate-300">Duże modele ekspozycyjne, limitowane edycje i podwójne zestawy niespodzianek.</p>
+                    </div>
+                </div>
+            </div>
         </section>
 
         <!-- Custom Quote Section -->
@@ -298,44 +507,151 @@
                 <div class="text-center mb-8">
                     <p class="text-xs font-bold uppercase tracking-[0.2em] text-brand-orange mb-2">Indywidualny projekt</p>
                     <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-white mb-3">Wycena na wymiar</h2>
-                    <p class="text-sm sm:text-base text-slate-300">Potrzebujesz wydruku z własnego pliku STL albo spersonalizowanego Mystery Boxa dla klanu? Napisz do nas!</p>
+                    <p class="text-sm sm:text-base text-slate-300">
+                        Potrzebujesz wydruku z własnego pliku STL albo spersonalizowanego Mystery Boxa dla klanu? Napisz do nas!
+                    </p>
                 </div>
 
                 <form id="quoteForm" class="space-y-5">
                     <div class="grid sm:grid-cols-2 gap-5">
                         <div>
                             <label class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-2">Nick Discord / Imię</label>
-                            <input type="text" required placeholder="np. tajniacy_w_audi" class="w-full px-4 py-3 rounded-xl bg-slate-900/70 border border-white/10 text-white placeholder-slate-500 focus:outline-none focus:border-brand-cyan transition-colors">
+                            <input
+                                type="text"
+                                required
+                                placeholder="np. tajniacy_w_audi"
+                                class="w-full px-4 py-3 rounded-xl bg-slate-900/70 border border-white/10 text-white placeholder-slate-500 focus:outline-none focus:border-brand-cyan transition-colors"
+                            >
                         </div>
                         <div>
                             <label class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-2">E-mail kontaktowy</label>
-                            <input type="email" required placeholder="twoj@email.pl" class="w-full px-4 py-3 rounded-xl bg-slate-900/70 border border-white/10 text-white placeholder-slate-500 focus:outline-none focus:border-brand-cyan transition-colors">
+                            <input
+                                type="email"
+                                required
+                                placeholder="twoj@email.pl"
+                                class="w-full px-4 py-3 rounded-xl bg-slate-900/70 border border-white/10 text-white placeholder-slate-500 focus:outline-none focus:border-brand-cyan transition-colors"
+                            >
                         </div>
                     </div>
-                    <div>
-                        <label class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-2">Kategoria</label>
-                        <select class="w-full px-4 py-3 rounded-xl bg-slate-900/70 border border-white/10 text-white focus:outline-none focus:border-brand-cyan transition-colors">
-                            <option value="mysterybox">Mystery Box (Indywidualny zestaw)</option>
-                            <option value="druk3d">Druk 3D z własnego projektu</option>
-                            <option value="breloki">Breloki / Gadżety dla klanu</option>
-                        </select>
+
+                    <div class="grid sm:grid-cols-2 gap-5">
+                        <div>
+                            <label class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-2">Kategoria</label>
+                            <select class="w-full px-4 py-3 rounded-xl bg-slate-900/70 border border-white/10 text-white focus:outline-none focus:border-brand-cyan transition-colors">
+                                <option value="mysterybox">Mystery Box (Indywidualny zestaw)</option>
+                                <option value="druk3d">Druk 3D z własnego projektu</option>
+                                <option value="breloki">Breloki / Gadżety dla klanu</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-2">Szacowany budżet</label>
+                            <select class="w-full px-4 py-3 rounded-xl bg-slate-900/70 border border-white/10 text-white focus:outline-none focus:border-brand-cyan transition-colors">
+                                <option value="50-100">50 – 100 zł</option>
+                                <option value="100-250">100 – 250 zł</option>
+                                <option value="250+">250+ zł (paczka klanowa)</option>
+                            </select>
+                        </div>
                     </div>
+
                     <div>
                         <label class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-2">Opis zamówienia</label>
-                        <textarea rows="4" required placeholder="Opisz co chcesz wydrukować, wymiary, kolor albo budzet na Mystery Box..." class="w-full px-4 py-3 rounded-xl bg-slate-900/70 border border-white/10 text-white placeholder-slate-500 focus:outline-none focus:border-brand-cyan transition-colors resize-none"></textarea>
+                        <textarea
+                            rows="4"
+                            required
+                            placeholder="Opisz co chcesz wydrukować, wymiary, kolor albo budżet na Mystery Box..."
+                            class="w-full px-4 py-3 rounded-xl bg-slate-900/70 border border-white/10 text-white placeholder-slate-500 focus:outline-none focus:border-brand-cyan transition-colors resize-none"
+                        ></textarea>
                     </div>
-                    <button type="submit" class="w-full py-3.5 rounded-2xl bg-gradient-to-r from-brand-orange to-amber-500 hover:brightness-110 text-white font-bold shadow-lg shadow-brand-orange/25 transition-all">
+
+                    <button
+                        type="submit"
+                        class="w-full py-3.5 rounded-2xl bg-gradient-to-r from-brand-orange to-amber-500 hover:brightness-110 text-white font-bold shadow-lg shadow-brand-orange/25 transition-all"
+                    >
                         Wyślij zapytanie o wycenę
                     </button>
-                    <p id="quoteSuccess" class="hidden text-center text-sm text-emerald-400 font-semibold">Dziękujemy! Twoje zapytanie zostało przyjęte. Odpowiemy najszybciej jak to możliwe.</p>
+                    <p id="quoteSuccess" class="hidden text-center text-sm text-emerald-400 font-semibold">
+                        Dziękujemy! Twoje zapytanie zostało przyjęte. Odpowiemy najszybciej jak to możliwe.
+                    </p>
                 </form>
+            </div>
+        </section>
+
+        <!-- FAQ Section -->
+        <section id="faq" class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pb-20">
+            <div class="text-center mb-8">
+                <p class="text-xs font-bold uppercase tracking-[0.2em] text-brand-violet mb-2">Pomoc</p>
+                <h2 class="font-display font-extrabold text-3xl text-white">Najczęstsze pytania</h2>
+            </div>
+
+            <div class="space-y-3">
+                <details class="rounded-2xl glass border border-white/10 p-5 group">
+                    <summary class="cursor-pointer font-semibold text-white flex items-center justify-between list-none">
+                        Czy w Mystery Boxie zawsze dostaję fizyczne przedmioty 3D?
+                        <i data-lucide="chevron-down" class="w-4 h-4 text-slate-400 group-open:rotate-180 transition-transform"></i>
+                    </summary>
+                    <p class="mt-3 text-sm text-slate-300">Tak — każdy Mystery Box zawiera fizyczne gadżety drukowane w technologii 3D o wartości równej lub wyższej od ceny pakietu.</p>
+                </details>
+
+                <details class="rounded-2xl glass border border-white/10 p-5 group">
+                    <summary class="cursor-pointer font-semibold text-white flex items-center justify-between list-none">
+                        Jak długo trwa realizacja zamówienia?
+                        <i data-lucide="chevron-down" class="w-4 h-4 text-slate-400 group-open:rotate-180 transition-transform"></i>
+                    </summary>
+                    <p class="mt-3 text-sm text-slate-300">Standardowe Mystery Boxy i bestsellery wysyłamy zwykle w ciągu 48 godzin roboczych. Projekty na wymiar ustalamy indywidualnie.</p>
+                </details>
+
+                <details class="rounded-2xl glass border border-white/10 p-5 group">
+                    <summary class="cursor-pointer font-semibold text-white flex items-center justify-between list-none">
+                        Czy mogę zamówić breloki z nazwą własnego klanu?
+                        <i data-lucide="chevron-down" class="w-4 h-4 text-slate-400 group-open:rotate-180 transition-transform"></i>
+                    </summary>
+                    <p class="mt-3 text-sm text-slate-300">Oczywiście. Skorzystaj z sekcji „Wycena na wymiar” i podaj tag lub logo swojego zespołu.</p>
+                </details>
             </div>
         </section>
     </main>
 
-    <footer class="border-t border-white/10 py-8 text-center text-xs text-slate-400">
-        <p>&copy; 2026 LAYER &amp; LASER — Druk 3D &amp; Mystery Box. Wszystkie prawa zastrzeżone.</p>
+    <!-- Footer -->
+    <footer class="border-t border-white/10 py-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-400">
+            <p>&copy; 2026 LAYER &amp; LASER — Druk 3D &amp; Mystery Box. Wszystkie prawa zastrzeżone.</p>
+            <div class="flex items-center gap-5">
+                <a href="#kategorie" class="hover:text-white transition-colors">Kategorie</a>
+                <a href="#sklep" class="hover:text-white transition-colors">Sklep</a>
+                <a href="#wycena" class="hover:text-white transition-colors">Kontakt</a>
+            </div>
+        </div>
     </footer>
+
+    <!-- Product Details Modal -->
+    <div id="productModal" class="fixed inset-0 z-50 hidden">
+        <div id="modalBackdrop" class="absolute inset-0 bg-black/70 backdrop-blur-sm"></div>
+        <div class="relative z-10 min-h-full flex items-center justify-center p-4">
+            <div class="w-full max-w-lg rounded-3xl glass-strong border border-white/15 p-6 sm:p-7 shadow-2xl space-y-5">
+                <div class="flex items-start justify-between gap-4">
+                    <div>
+                        <span id="modalBadge" class="inline-block px-2.5 py-1 rounded-full bg-brand-cyan/15 text-brand-cyan text-xs font-bold mb-2"></span>
+                        <h3 id="modalTitle" class="font-display font-extrabold text-2xl text-white"></h3>
+                    </div>
+                    <button id="modalCloseBtn" type="button" class="p-2 rounded-xl hover:bg-white/10 text-slate-300" aria-label="Zamknij podgląd">
+                        <i data-lucide="x" class="w-5 h-5"></i>
+                    </button>
+                </div>
+                <p id="modalDesc" class="text-sm text-slate-300 leading-relaxed"></p>
+                <div class="rounded-2xl bg-white/5 border border-white/10 p-4 text-xs text-slate-300 space-y-1.5">
+                    <div>• Materiał: PLA+ / PETG (wysoka wytrzymałość)</div>
+                    <div>• Kontrola jakości przed wysyłką</div>
+                    <div>• Pakowanie bezpieczne dla kolekcjonerów</div>
+                </div>
+                <div class="flex items-center justify-between pt-2">
+                    <span id="modalPrice" class="font-display font-extrabold text-2xl text-white"></span>
+                    <button id="modalAddBtn" type="button" class="px-6 py-3 rounded-xl bg-brand-orange hover:brightness-110 text-white text-sm font-bold transition-all">
+                        Dodaj do koszyka
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
 
     <!-- Cart Slide-Over Drawer -->
     <div id="cartDrawer" class="fixed inset-0 z-50 hidden">
@@ -350,12 +666,34 @@
                     <i data-lucide="x" class="w-5 h-5"></i>
                 </button>
             </div>
-            <div id="cartItems" class="flex-1 overflow-y-auto py-4 space-y-3"></div>
-            <div class="pt-4 border-t border-white/10 space-y-4">
+
+            <div id="cartItems" class="flex-1 overflow-y-auto py-4 space-y-3 custom-scroll"></div>
+
+            <!-- Promo Code -->
+            <div class="pt-3 border-t border-white/10 space-y-3">
+                <div class="flex gap-2">
+                    <input
+                        id="promoInput"
+                        type="text"
+                        placeholder="Kod rabatowy (np. LACHA10)"
+                        class="flex-1 px-3.5 py-2.5 rounded-xl bg-slate-900/70 border border-white/10 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-brand-cyan"
+                    >
+                    <button id="promoApplyBtn" type="button" class="px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white/15 text-sm font-semibold text-white transition-colors">
+                        Zastosuj
+                    </button>
+                </div>
+                <p id="promoStatus" class="text-xs text-slate-400 hidden"></p>
+
+                <div class="flex items-center justify-between text-sm text-slate-300">
+                    <span>Dostawa:</span>
+                    <span id="shippingCost">15 zł</span>
+                </div>
+
                 <div class="flex items-center justify-between text-lg font-bold text-white">
                     <span>Razem:</span>
                     <span id="cartTotal">0 zł</span>
                 </div>
+
                 <button id="checkoutBtn" type="button" class="w-full py-3.5 rounded-2xl bg-gradient-to-r from-brand-orange to-amber-500 hover:brightness-110 text-white font-bold shadow-lg transition-all">
                     Przejdź do zamówienia
                 </button>
@@ -363,43 +701,187 @@
         </div>
     </div>
 
+    <!-- Toast Notification -->
+    <div id="toast" class="fixed bottom-5 right-5 z-[60] hidden px-4 py-3 rounded-2xl glass-strong border border-emerald-400/40 text-sm text-white font-semibold shadow-2xl">
+        Dodano do koszyka!
+    </div>
+
     <script>
+        const STORAGE_KEY = 'layer_laser_cart_v1';
+
         const products = [
-            { id: 1, name: 'Mystery Box — Startowy', category: 'mysterybox', price: 39, badge: 'Rzadki', desc: 'W środku 2 losowe gadżety 3D oraz bonusowa naklejka.', color: 'from-cyan-500/20 to-blue-600/20 border-cyan-400/30' },
-            { id: 2, name: 'Mystery Box — Epicki', category: 'mysterybox', price: 79, badge: 'Hit sprzedaży', desc: 'Zawiera pixelowy itemek, brelok 3D i losową figurkę kolekcjonerską.', color: 'from-violet-500/20 to-cyan-500/20 border-violet-400/30' },
-            { id: 3, name: 'Mystery Box — Legendarny', category: 'mysterybox', price: 129, badge: 'Legendarny', desc: 'Największa skrzynia! Duży model 3D, zestaw gadżetów i unikatowy bonus.', color: 'from-amber-500/20 to-orange-600/20 border-amber-400/30' },
-            { id: 4, name: 'Fidget Kostka Infinity 3D', category: 'gadżety', price: 29, badge: 'Bestseller', desc: 'Antystresowa kostka drukowana w wysokiej rozdzielczości 0.12mm.', color: 'from-orange-500/20 to-amber-500/20 border-orange-400/30' },
-            { id: 5, name: 'Pixelowy Miecz Diamentowy', category: 'pixel', price: 49, badge: 'Gaming', desc: 'Kultowy model w stylu voxel na biurko lub półkę gracza.', color: 'from-cyan-500/20 to-teal-500/20 border-cyan-400/30' },
-            { id: 6, name: 'Brelok 3D z Twoim Nickiem', category: 'breloki', price: 19, badge: 'Personalizacja', desc: 'Dwukolorowy brelok z dowolnym napisem lub tagiem klanu.', color: 'from-emerald-500/20 to-teal-500/20 border-emerald-400/30' },
+            {
+                id: 1,
+                name: 'Mystery Box — Startowy',
+                category: 'mysterybox',
+                price: 39,
+                badge: 'Rzadki',
+                desc: 'W środku 2 losowe gadżety 3D oraz bonusowa naklejka kolekcjonerska.',
+                color: 'from-cyan-500/20 to-blue-600/20 border-cyan-400/30',
+                image: 'https://i.ibb.co/4gKP2stp/mysterybox.jpg',
+            },
+            {
+                id: 2,
+                name: 'Mystery Box — Epicki',
+                category: 'mysterybox',
+                price: 79,
+                badge: 'Hit sprzedaży',
+                desc: 'Zawiera pixelowy itemek, brelok 3D i losową figurkę kolekcjonerską.',
+                color: 'from-violet-500/20 to-cyan-500/20 border-violet-400/30',
+                image: 'https://i.ibb.co/4gKP2stp/mysterybox.jpg',
+            },
+            {
+                id: 3,
+                name: 'Mystery Box — Legendarny',
+                category: 'mysterybox',
+                price: 129,
+                badge: 'Legendarny',
+                desc: 'Największa skrzynia! Duży model 3D, zestaw gadżetów i unikatowy bonus.',
+                color: 'from-amber-500/20 to-orange-600/20 border-amber-400/30',
+                image: 'https://i.ibb.co/4gKP2stp/mysterybox.jpg',
+            },
+            {
+                id: 4,
+                name: 'Fidget Kostka Infinity 3D',
+                category: 'gadżety',
+                price: 29,
+                badge: 'Bestseller',
+                desc: 'Antystresowa kostka drukowana w wysokiej rozdzielczości 0.12mm.',
+                color: 'from-orange-500/20 to-amber-500/20 border-orange-400/30',
+                image: null,
+            },
+            {
+                id: 5,
+                name: 'Pixelowy Miecz Diamentowy',
+                category: 'pixel',
+                price: 49,
+                badge: 'Gaming',
+                desc: 'Kultowy model w stylu voxel na biurko lub półkę gracza.',
+                color: 'from-cyan-500/20 to-teal-500/20 border-cyan-400/30',
+                image: null,
+            },
+            {
+                id: 6,
+                name: 'Brelok 3D z Twoim Nickiem',
+                category: 'breloki',
+                price: 19,
+                badge: 'Personalizacja',
+                desc: 'Dwukolorowy brelok z dowolnym napisem lub tagiem klanu.',
+                color: 'from-emerald-500/20 to-teal-500/20 border-emerald-400/30',
+                image: null,
+            },
         ];
 
-        let cart = [];
+        let cart = loadCart();
         let activeCategory = 'wszystkie';
+        let searchQuery = '';
+        let sortMode = 'featured';
+        let discountRate = 0;
+
+        function loadCart() {
+            try {
+                const raw = localStorage.getItem(STORAGE_KEY);
+                return raw ? JSON.parse(raw) : [];
+            } catch {
+                return [];
+            }
+        }
+
+        function saveCart() {
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(cart));
+            } catch {
+                // Ignore storage quota errors
+            }
+        }
+
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            toast.textContent = message;
+            toast.classList.remove('hidden');
+            clearTimeout(window.__toastTimer);
+            window.__toastTimer = setTimeout(() => {
+                toast.classList.add('hidden');
+            }, 2200);
+        }
+
+        function getFilteredProducts() {
+            let list = activeCategory === 'wszystkie'
+                ? [...products]
+                : products.filter(p => p.category === activeCategory);
+
+            if (searchQuery.trim()) {
+                const q = searchQuery.trim().toLowerCase();
+                list = list.filter(p =>
+                    p.name.toLowerCase().includes(q) ||
+                    p.desc.toLowerCase().includes(q) ||
+                    p.badge.toLowerCase().includes(q)
+                );
+            }
+
+            if (sortMode === 'price-asc') {
+                list.sort((a, b) => a.price - b.price);
+            } else if (sortMode === 'price-desc') {
+                list.sort((a, b) => b.price - a.price);
+            }
+
+            return list;
+        }
 
         function renderProducts() {
             const grid = document.getElementById('productsGrid');
-            const filtered = activeCategory === 'wszystkie' ? products : products.filter(p => p.category === activeCategory);
+            const filtered = getFilteredProducts();
+
+            if (filtered.length === 0) {
+                grid.innerHTML = `
+                    <div class="col-span-full rounded-3xl glass border border-white/10 p-10 text-center space-y-3">
+                        <p class="text-white font-bold text-lg">Brak produktów spełniających kryteria</p>
+                        <button type="button" onclick="resetFilters()" class="px-4 py-2 rounded-xl bg-brand-orange text-white text-sm font-semibold">
+                            Wyczyść filtry
+                        </button>
+                    </div>
+                `;
+                return;
+            }
 
             grid.innerHTML = filtered.map(p => `
                 <article class="rounded-3xl p-5 glass border border-white/10 hover:border-white/25 transition-all flex flex-col justify-between group">
                     <div>
-                        <div class="h-40 rounded-2xl bg-gradient-to-br ${p.color} border flex items-center justify-center mb-4 relative overflow-hidden">
-                            <span class="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-black/40 text-[11px] font-bold text-white backdrop-blur-sm">${p.badge}</span>
-                            <i data-lucide="${p.category === 'mysterybox' ? 'package' : p.category === 'pixel' ? 'swords' : p.category === 'breloki' ? 'key-round' : 'box'}" class="w-12 h-12 text-white/90 group-hover:scale-110 transition-transform"></i>
+                        <div class="h-44 rounded-2xl bg-gradient-to-br ${p.color} border flex items-center justify-center mb-4 relative overflow-hidden p-2">
+                            <span class="absolute top-3 left-3 z-10 px-2.5 py-1 rounded-full bg-black/60 text-[11px] font-bold text-white backdrop-blur-sm">${p.badge}</span>
+                            ${p.image
+                                ? `<img src="${p.image}" alt="${p.name}" class="w-full h-full object-contain rounded-xl group-hover:scale-[1.03] transition-transform">`
+                                : `<i data-lucide="${p.category === 'pixel' ? 'swords' : p.category === 'breloki' ? 'key-round' : 'box'}" class="w-12 h-12 text-white/90 group-hover:scale-110 transition-transform"></i>`
+                            }
                         </div>
-                        <h3 class="font-display font-bold text-lg text-white mb-1">${p.name}</h3>
+                        <button type="button" onclick="openProductModal(${p.id})" class="font-display font-bold text-lg text-white hover:text-brand-cyan transition-colors text-left mb-1">
+                            ${p.name}
+                        </button>
                         <p class="text-sm text-slate-400 mb-5">${p.desc}</p>
                     </div>
-                    <div class="flex items-center justify-between pt-3 border-t border-white/10">
+                    <div class="flex items-center justify-between pt-3 border-t border-white/10 gap-2">
                         <span class="font-display font-extrabold text-xl text-white">${p.price} zł</span>
-                        <button type="button" onclick="addToCart(${p.id})" class="px-4 py-2 rounded-xl bg-brand-orange hover:brightness-110 text-white text-sm font-bold transition-all">
-                            Dodaj do koszyka
-                        </button>
+                        <div class="flex items-center gap-2">
+                            <button type="button" onclick="openProductModal(${p.id})" class="px-3 py-2 rounded-xl bg-white/10 hover:bg-white/15 text-slate-200 text-xs font-semibold transition-all">
+                                Szczegóły
+                            </button>
+                            <button type="button" onclick="addToCart(${p.id})" class="px-4 py-2 rounded-xl bg-brand-orange hover:brightness-110 text-white text-sm font-bold transition-all">
+                                Dodaj
+                            </button>
+                        </div>
                     </div>
                 </article>
             `).join('');
 
             lucide.createIcons();
+        }
+
+        function resetFilters() {
+            searchQuery = '';
+            sortMode = 'featured';
+            document.getElementById('searchInput').value = '';
+            document.getElementById('sortSelect').value = 'featured';
+            setFilter('wszystkie');
         }
 
         function setFilter(category) {
@@ -420,14 +902,32 @@
 
         function addToCart(id) {
             const product = products.find(p => p.id === id);
+            if (!product) return;
             const existing = cart.find(item => item.id === id);
-            if (existing) existing.qty += 1;
-            else cart.push({ ...product, qty: 1 });
+            if (existing) {
+                existing.qty += 1;
+            } else {
+                cart.push({ id: product.id, name: product.name, price: product.price, qty: 1 });
+            }
+            saveCart();
+            updateCartUI();
+            showToast(`Dodano: ${product.name}`);
+        }
+
+        function changeQty(id, delta) {
+            const item = cart.find(i => i.id === id);
+            if (!item) return;
+            item.qty += delta;
+            if (item.qty <= 0) {
+                cart = cart.filter(i => i.id !== id);
+            }
+            saveCart();
             updateCartUI();
         }
 
         function removeFromCart(id) {
             cart = cart.filter(item => item.id !== id);
+            saveCart();
             updateCartUI();
         }
 
@@ -435,12 +935,17 @@
             const badge = document.getElementById('cartCountBadge');
             const itemsEl = document.getElementById('cartItems');
             const totalEl = document.getElementById('cartTotal');
+            const shippingEl = document.getElementById('shippingCost');
 
             const totalQty = cart.reduce((sum, item) => sum + item.qty, 0);
-            const totalPrice = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
+            const subtotal = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
+            const discountedSubtotal = Math.round(subtotal * (1 - discountRate));
+            const shipping = subtotal === 0 ? 0 : (discountedSubtotal >= 150 ? 0 : 15);
+            const finalTotal = discountedSubtotal + shipping;
 
             badge.textContent = totalQty;
-            totalEl.textContent = `${totalPrice} zł`;
+            shippingEl.textContent = shipping === 0 && subtotal > 0 ? 'Darmowa' : `${shipping} zł`;
+            totalEl.textContent = `${finalTotal} zł`;
 
             if (cart.length === 0) {
                 itemsEl.innerHTML = `<p class="text-sm text-slate-400 text-center py-10">Twój koszyk jest pusty.</p>`;
@@ -449,23 +954,78 @@
 
             itemsEl.innerHTML = cart.map(item => `
                 <div class="flex items-center justify-between gap-3 p-3 rounded-2xl bg-white/5 border border-white/10">
-                    <div>
-                        <div class="text-sm font-bold text-white">${item.name}</div>
+                    <div class="min-w-0">
+                        <div class="text-sm font-bold text-white truncate">${item.name}</div>
                         <div class="text-xs text-slate-400">${item.qty} × ${item.price} zł</div>
                     </div>
-                    <button type="button" onclick="removeFromCart(${item.id})" class="p-1.5 rounded-lg hover:bg-red-500/20 text-slate-400 hover:text-red-400 transition-colors" aria-label="Usuń">
-                        <i data-lucide="trash-2" class="w-4 h-4"></i>
-                    </button>
+                    <div class="flex items-center gap-1.5 shrink-0">
+                        <button type="button" onclick="changeQty(${item.id}, -1)" class="w-7 h-7 rounded-lg bg-white/10 hover:bg-white/20 text-white text-sm font-bold">-</button>
+                        <span class="w-6 text-center text-xs font-bold text-white">${item.qty}</span>
+                        <button type="button" onclick="changeQty(${item.id}, 1)" class="w-7 h-7 rounded-lg bg-white/10 hover:bg-white/20 text-white text-sm font-bold">+</button>
+                        <button type="button" onclick="removeFromCart(${item.id})" class="p-1.5 rounded-lg hover:bg-red-500/20 text-slate-400 hover:text-red-400 transition-colors" aria-label="Usuń">
+                            <i data-lucide="trash-2" class="w-4 h-4"></i>
+                        </button>
+                    </div>
                 </div>
             `).join('');
 
             lucide.createIcons();
         }
 
+        // Modal Logic
+        const productModal = document.getElementById('productModal');
+        function openProductModal(id) {
+            const p = products.find(item => item.id === id);
+            if (!p) return;
+            document.getElementById('modalBadge').textContent = p.badge;
+            document.getElementById('modalTitle').textContent = p.name;
+            document.getElementById('modalDesc').textContent = p.desc;
+            document.getElementById('modalPrice').textContent = `${p.price} zł`;
+            const addBtn = document.getElementById('modalAddBtn');
+            addBtn.onclick = () => {
+                addToCart(p.id);
+                productModal.classList.add('hidden');
+            };
+            productModal.classList.remove('hidden');
+            lucide.createIcons();
+        }
+
+        document.getElementById('modalCloseBtn').addEventListener('click', () => productModal.classList.add('hidden'));
+        document.getElementById('modalBackdrop').addEventListener('click', () => productModal.classList.add('hidden'));
+
+        // Filters & Search
         document.querySelectorAll('.filter-btn').forEach(btn => {
             btn.addEventListener('click', () => setFilter(btn.dataset.category));
         });
 
+        document.getElementById('searchInput').addEventListener('input', (e) => {
+            searchQuery = e.target.value;
+            renderProducts();
+        });
+
+        document.getElementById('sortSelect').addEventListener('change', (e) => {
+            sortMode = e.target.value;
+            renderProducts();
+        });
+
+        // Promo Code
+        document.getElementById('promoApplyBtn').addEventListener('click', () => {
+            const code = document.getElementById('promoInput').value.trim().toUpperCase();
+            const status = document.getElementById('promoStatus');
+            status.classList.remove('hidden');
+            if (code === 'LACHA10') {
+                discountRate = 0.1;
+                status.className = 'text-xs text-emerald-400 font-semibold';
+                status.textContent = 'Naliczono rabat -10% (LACHA10).';
+            } else {
+                discountRate = 0;
+                status.className = 'text-xs text-rose-400 font-semibold';
+                status.textContent = 'Nieprawidłowy kod rabatowy.';
+            }
+            updateCartUI();
+        });
+
+        // Cart Drawer
         const cartDrawer = document.getElementById('cartDrawer');
         document.getElementById('cartToggleBtn').addEventListener('click', () => cartDrawer.classList.remove('hidden'));
         document.getElementById('cartCloseBtn').addEventListener('click', () => cartDrawer.classList.add('hidden'));
@@ -473,24 +1033,29 @@
 
         document.getElementById('checkoutBtn').addEventListener('click', () => {
             if (cart.length === 0) return;
-            alert('Dziękujemy za zamówienie! Skontaktujemy się w celu finalizacji.');
+            showToast('Zamówienie przyjęte! Skontaktujemy się z Tobą.');
             cart = [];
+            discountRate = 0;
+            saveCart();
             updateCartUI();
             cartDrawer.classList.add('hidden');
         });
 
+        // Mobile Menu
         const mobileMenu = document.getElementById('mobileMenu');
         document.getElementById('mobileMenuBtn').addEventListener('click', () => mobileMenu.classList.toggle('hidden'));
         document.querySelectorAll('.mobile-link').forEach(link => {
             link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
         });
 
+        // Quote Form
         document.getElementById('quoteForm').addEventListener('submit', (e) => {
             e.preventDefault();
             document.getElementById('quoteSuccess').classList.remove('hidden');
             e.target.reset();
         });
 
+        // Initial Render
         renderProducts();
         updateCartUI();
         lucide.createIcons();
